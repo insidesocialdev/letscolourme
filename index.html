@@ -1,49 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">  
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-
   <!-- Primary SEO -->
-<title>Let's Colour Me – Free Photo to Coloring Page Converter (PDF, PNG, JPG)</title>
-<meta name="description" content="Turn any photo or drawing into a printable black-and-white line-art coloring page for colored pencils in seconds. Free instant download in PDF, PNG, or JPG." />
-<link rel="canonical" href="https://letscolourme.com/" />
-<meta name="robots" content="index, follow" />
+  <title>Let's Colour Me – Free Photo to Coloring Page Converter (PDF, PNG, JPG)</title>
+  <meta name="description" content="Turn any photo or drawing into a printable black-and-white line-art coloring page for colored pencils and crayons in seconds. Free instant download in PDF, PNG, or JPG." />
+  <link rel="canonical" href="https://letscolourme.com/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FF6B6B" />
 
-<!-- Open Graph / Social Sharing -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://letscolourme.com/" />
-<meta property="og:title" content="Let's Colour Me – Free Photo to Coloring Page Converter" />
-<meta property="og:description" content="Convert your images into printable black-and-white coloring pages and download as PDF, PNG, or JPG." />
-<meta property="og:image" content="https://letscolourme.com/og-preview.png" />
+  <!-- Favicon (Inline SVG Crayon Icon — Zero 404s) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🖍️%3C/text%3E%3C/svg%3E" />
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Let's Colour Me – Free Photo to Coloring Page Converter" />
-<meta name="twitter:description" content="Convert your images into printable black-and-white coloring pages and download as PDF, PNG, or JPG." />
-<meta name="twitter:image" content="https://letscolourme.com/og-preview.png" />
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Let's Colour Me" />
+  <meta property="og:url" content="https://letscolourme.com/" />
+  <meta property="og:title" content="Let's Colour Me – Free Photo to Coloring Page Converter" />
+  <meta property="og:description" content="Convert your images into printable black-and-white coloring pages and download as PDF, PNG, or JPG." />
+  <meta property="og:image" content="https://letscolourme.com/og-preview.png" />
 
-<!-- SoftwareApplication Schema (JSON-LD) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Let's Colour Me",
-  "url": "https://letscolourme.com/",
-  "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "All",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "description": "Free browser-based tool to convert photos and illustrations into printable black-and-white line-art coloring pages in PDF, PNG, and JPG formats."
-}
-</script>
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Let's Colour Me – Free Photo to Coloring Page Converter" />
+  <meta name="twitter:description" content="Convert your images into printable black-and-white coloring pages and download as PDF, PNG, or JPG." />
+  <meta name="twitter:image" content="https://letscolourme.com/og-preview.png" />
 
-  
-  <title>ColorPop Kids Studio — Turn Photos into Printable Coloring Pages!</title>
+  <!-- WebApplication & FAQ Schema (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Let's Colour Me",
+        "url": "https://letscolourme.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires HTML5 Canvas support",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-based tool to convert photos and illustrations into printable black-and-white line-art coloring pages in PDF, PNG, and JPG formats."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Let's Colour Me free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can convert and download unlimited coloring pages in A4 PDF, PNG, and JPG formats for free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my uploaded photos stored on a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Image processing runs 100% locally in your browser memory—your photos stay private on your device and are never uploaded to external servers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What image formats work best for coloring pages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clear JPG, PNG, or WEBP photos with good lighting and distinct subjects—such as pets, family portraits, toys, and simple landscapes—produce the cleanest outlines for colored pencils and crayons."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Strict Content Security Policy (CSP) for XSS & Injection Protection -->
   <meta http-equiv="Content-Security-Policy" content="
@@ -104,13 +139,11 @@
       letter-spacing: 0.3px;
     }
 
-    /* Navbar */
     .navbar-kid {
       background: linear-gradient(90deg, var(--kid-coral), #FF8E53);
       border-bottom: 5px solid #D94E4E;
     }
 
-    /* Playful Cards */
     .kid-card {
       background: #FFFFFF;
       border: 4px solid var(--kid-dark);
@@ -119,7 +152,6 @@
       transition: transform 0.15s ease;
     }
 
-    /* Dropzone */
     .upload-zone {
       border: 4px dashed var(--kid-blue);
       background-color: #F0FAFF;
@@ -133,7 +165,6 @@
       transform: scale(1.01);
     }
 
-    /* Chunky Toy Buttons */
     .btn-toy {
       font-family: 'Fredoka', sans-serif;
       font-weight: 600;
@@ -174,7 +205,6 @@
       color: #FFFFFF;
     }
 
-    /* Canvas Preview Frame */
     .canvas-frame {
       background: #FFFFFF;
       border: 4px solid var(--kid-dark);
@@ -217,9 +247,9 @@
   <!-- Top Navigation -->
   <nav class="navbar navbar-expand-lg navbar-kid py-3 mb-4">
     <div class="container">
-      <a class="navbar-brand text-white brand-font fs-3 d-flex align-items-center gap-2" href="#">
-        <span class="bg-white text-dark rounded-circle px-2 py-1 border border-2 border-dark">🖍️</span>
-        ColorPop Kids Studio
+      <a class="navbar-brand text-white brand-font fs-3 d-flex align-items-center gap-2" href="https://letscolourme.com/">
+        <span class="bg-white text-dark rounded-circle px-2 py-1 border border-2 border-dark" aria-hidden="true">🖍️</span>
+        Let's Colour Me
       </a>
       <button class="navbar-toggler bg-white border-2 border-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -243,7 +273,7 @@
   </nav>
 
   <!-- Main Container -->
-  <main class="container pb-5">
+  <main class="container pb-4">
 
     <!-- Hero Header -->
     <div class="text-center mb-4">
@@ -283,8 +313,8 @@
 
           <!-- Upload Dropzone -->
           <div id="dropZone" class="upload-zone p-5 text-center" tabindex="0" role="button" aria-label="Upload an image">
-            <div class="display-3 mb-2">🎨📸</div>
-            <h3 class="h4 fw-bold mb-1">Click or Drag &amp; Drop Your Photo Here</h3>
+            <div class="display-3 mb-2" aria-hidden="true">🎨📸</div>
+            <h2 class="h4 fw-bold mb-1">Click or Drag &amp; Drop Your Photo Here</h2>
             <p class="text-muted mb-3">Works great with pets, family photos, toys, drawings, and landscapes!</p>
             <button type="button" id="browseBtn" class="btn btn-primary btn-toy">
               <i class="bi bi-folder2-open me-1"></i> Choose Picture
@@ -294,639 +324,3 @@
         </div>
       </div>
     </div>
-
-    <!-- Step 2: Generated Coloring Page Output Section -->
-    <div id="resultSection" class="row justify-content-center d-none">
-      <div class="col-lg-10">
-        <div class="kid-card p-4 p-md-5">
-
-          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-            <span class="badge-step">Step 2: Adjust &amp; Download</span>
-            <button type="button" id="resetBtn" class="btn btn-outline-dark btn-sm rounded-pill fw-bold">
-              <i class="bi bi-arrow-counterclockwise me-1"></i> Upload Another Photo
-            </button>
-          </div>
-
-          <!-- BUY ME A COFFEE BUTTON (ABOVE GENERATED PICTURE) -->
-          <div class="text-center my-3 p-3 rounded-4" style="background-color: #FFF9DB; border: 2px dashed #F59F00;">
-            <p class="mb-2 fw-bold small text-dark">Love making free coloring pages? Support the creator! 💛</p>
-            <a
-              href="https://www.paypal.com/paypalme/honeydevs"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-coffee btn-toy"
-            >
-              ☕ Buy Me a Coffee (@honeydevs via PayPal)
-            </a>
-          </div>
-
-          <!-- Line Art Controls -->
-          <div class="row g-3 my-3 p-3 bg-light rounded-4 border border-2 border-dark">
-            <div class="col-md-4">
-              <label for="edgeStrength" class="form-label fw-bold mb-1">
-                ✏️ Line Boldness: <span id="edgeStrengthVal">35</span>
-              </label>
-              <input type="range" class="form-range" id="edgeStrength" min="10" max="90" value="35" />
-            </div>
-            <div class="col-md-4">
-              <label for="detailSmooth" class="form-label fw-bold mb-1">
-                ✨ Clean Background: <span id="detailSmoothVal">2</span>
-              </label>
-              <input type="range" class="form-range" id="detailSmooth" min="1" max="4" value="2" />
-            </div>
-            <div class="col-md-4 d-flex align-items-center justify-content-md-end">
-              <div class="form-check form-switch">
-                <input class="form-check-input border-2 border-dark" type="checkbox" id="invertToggle" />
-                <label class="form-check-label fw-bold" for="invertToggle">Invert Black/White</label>
-              </div>
-            </div>
-          </div>
-
-          <!-- Side-by-Side Original & Coloring Page Canvas -->
-          <div class="row g-4 my-2">
-            <div class="col-md-6">
-              <h4 class="h6 fw-bold text-center text-uppercase text-muted mb-2">Original Picture</h4>
-              <div class="canvas-frame">
-                <canvas id="originalCanvas"></canvas>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <h4 class="h6 fw-bold text-center text-uppercase text-primary mb-2">🖍️ Ready-to-Color Page</h4>
-              <div class="canvas-frame">
-                <canvas id="coloringCanvas"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <!-- Download Action Buttons -->
-          <div class="text-center my-4">
-            <h3 class="h5 fw-bold mb-3">Download Your Coloring Sheet:</h3>
-            <div class="d-flex justify-content-center flex-wrap gap-3">
-              <button type="button" id="downloadPdfBtn" class="btn btn-pdf btn-toy">
-                <i class="bi bi-file-earmark-pdf-fill me-1"></i> Download Printable PDF (A4)
-              </button>
-              <button type="button" id="downloadPngBtn" class="btn btn-png btn-toy">
-                <i class="bi bi-file-earmark-image me-1"></i> Download PNG
-              </button>
-              <button type="button" id="downloadJpgBtn" class="btn btn-jpg btn-toy">
-                <i class="bi bi-image-fill me-1"></i> Download JPG
-              </button>
-            </div>
-          </div>
-
-          <!-- BUY ME A COFFEE BUTTON (BELOW GENERATED PICTURE) -->
-          <div class="text-center mt-4 p-3 rounded-4" style="background-color: #FFF9DB; border: 2px dashed #F59F00;">
-            <p class="mb-2 fw-bold small text-dark">Had fun coloring? Help keep this tool free for kids &amp; families! 🎨</p>
-            <a
-              href="https://www.paypal.com/paypalme/honeydevs"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-coffee btn-toy"
-            >
-              ☕ Buy Me a Coffee (@honeydevs via PayPal)
-            </a>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Educational & Legal Disclaimer Section -->
-    <section id="copyright-rules" class="row justify-content-center mt-5">
-      <div class="col-lg-10">
-        <div class="kid-card p-4">
-          <h2 class="h4 fw-bold mb-3"><i class="bi bi-shield-check text-success me-2"></i>Copyright Disclaimer, Privacy &amp; Safe Use Policy</h2>
-          <div class="row g-3 small">
-            <div class="col-md-4">
-              <div class="p-3 bg-light rounded-4 h-100 border border-2">
-                <h3 class="h6 fw-bold">1. User Content Ownership</h3>
-                <p class="mb-0">
-                  Users may only upload and convert photographs, sketches, or artwork that they personally own or have obtained legal authorization to modify. By using this tool, you accept sole legal responsibility for the images you process.
-                </p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="p-3 bg-light rounded-4 h-100 border border-2">
-                <h3 class="h6 fw-bold">2. Zero Server Storage</h3>
-                <p class="mb-0">
-                  ColorPop Kids Studio operates strictly as a client-side browser utility. Your pictures are processed in your device's temporary memory (RAM) and are never transmitted to, stored on, or distributed by our servers.
-                </p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="p-3 bg-light rounded-4 h-100 border border-2">
-                <h3 class="h6 fw-bold">3. Personal Coloring Purpose</h3>
-                <p class="mb-0">
-                  Generated PDF, PNG, and JPG sheets are intended for personal, educational, and home coloring use. Do not sell or commercially redistribute converted third-party artwork.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-
-<section class="container my-5" aria-labelledby="seo-guide-heading">
-  <h2 id="seo-guide-heading" class="h4 fw-bold mb-3">How to Turn Any Photo into a Printable Coloring Page</h2>
-  <p class="text-muted">
-    Upload any JPG, PNG, or WebP image to generate clean black-and-white line art optimized for colored pencils, crayons, and markers. Download your finished coloring sheet immediately as a print-ready PDF, transparent/white PNG, or JPG.
-  </p>
-  <div class="accordion mt-3" id="coloringFaq">
-    <div class="accordion-item">
-      <h3 class="accordion-header">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">
-          Is Let's Colour Me free to use?
-        </button>
-      </h3>
-      <div id="faqOne" class="accordion-collapse collapse" data-bs-parent="#coloringFaq">
-        <div class="accordion-body">
-          Yes. You can convert and download unlimited coloring pages in PDF, PNG, and JPG formats for free.
-        </div>
-      </div>
-    </div>
-    <div class="accordion-item">
-      <h3 class="accordion-header">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">
-          Are my uploaded photos stored on a server?
-        </button>
-      </h3>
-      <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#coloringFaq">
-        <div class="accordion-body">
-          Image processing runs directly in your browser—your photos stay private on your device and are never uploaded to external storage.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-  
-  <!-- Footer -->
-  <footer class="bg-dark text-white py-4 mt-5">
-    <div class="container text-center small">
-      <p class="mb-1 fw-bold">ColorPop Kids Studio — Built for Safe, Creative Fun 🖍️</p>
-      <p class="mb-2 text-secondary">
-        Disclaimer: This tool is provided "as is" for personal use. Users must own the rights to any uploaded content.
-      </p>
-      <p class="mb-0">
-        Questions or Takedown / Legal Inquiries? Contact:
-        <a href="mailto:social.inside.developer@gmail.com" class="text-warning fw-bold text-decoration-none">
-          social.inside.developer@gmail.com
-        </a>
-      </p>
-    </div>
-  </footer>
-
-  <!-- Contact Modal -->
-  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content kid-card">
-        <div class="modal-header border-0">
-          <h5 class="modal-title brand-font fw-bold" id="contactModalLabel">💌 Contact Developer</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p class="small text-muted">
-            Have feedback, bug reports, or legal questions? Send a message directly to
-            <strong>social.inside.developer@gmail.com</strong>.
-          </p>
-          <form id="contactForm">
-            <div class="mb-3">
-              <label for="senderName" class="form-label fw-bold">Your Name</label>
-              <input type="text" class="form-control rounded-3 border-2 border-dark" id="senderName" maxlength="80" required />
-            </div>
-            <div class="mb-3">
-              <label for="senderSubject" class="form-label fw-bold">Topic</label>
-              <select class="form-select rounded-3 border-2 border-dark" id="senderSubject">
-                <option value="General Feedback">General Feedback</option>
-                <option value="Bug Report">Bug Report</option>
-                <option value="Copyright / Legal Inquiry">Copyright / Legal Inquiry</option>
-              </select>
-            </div>
-            <div class="mb-3">
-              <label for="senderMessage" class="form-label fw-bold">Message</label>
-              <textarea class="form-control rounded-3 border-2 border-dark" id="senderMessage" rows="3" maxlength="1000" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-toy w-100">
-              <i class="bi bi-send-fill me-1"></i> Open Email &amp; Send
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bootstrap JS Bundle with SRI -->
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"
-  ></script>
-
-  <!-- jsPDF 2.5.1 with SRI for Client-Side PDF Export -->
-  <script
-    src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
-    integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="
-    crossorigin="anonymous"
-    referrerpolicy="no-referrer"
-  ></script>
-
-  <script>
-    (() => {
-      'use strict';
-
-      // Security Constants
-      const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB limit
-      const MAX_DIMENSION_PX = 1600; // Prevents memory exhaustion / tab crash
-      const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-
-      // DOM References
-      const ownershipCheck = document.getElementById('ownershipCheck');
-      const alertBox = document.getElementById('alertBox');
-      const dropZone = document.getElementById('dropZone');
-      const browseBtn = document.getElementById('browseBtn');
-      const fileInput = document.getElementById('fileInput');
-      const resultSection = document.getElementById('resultSection');
-      const resetBtn = document.getElementById('resetBtn');
-
-      const originalCanvas = document.getElementById('originalCanvas');
-      const coloringCanvas = document.getElementById('coloringCanvas');
-      const origCtx = originalCanvas.getContext('2d', { willReadFrequently: true });
-      const colorCtx = coloringCanvas.getContext('2d', { willReadFrequently: true });
-
-      const edgeStrengthInput = document.getElementById('edgeStrength');
-      const edgeStrengthVal = document.getElementById('edgeStrengthVal');
-      const detailSmoothInput = document.getElementById('detailSmooth');
-      const detailSmoothVal = document.getElementById('detailSmoothVal');
-      const invertToggle = document.getElementById('invertToggle');
-
-      const downloadPdfBtn = document.getElementById('downloadPdfBtn');
-      const downloadPngBtn = document.getElementById('downloadPngBtn');
-      const downloadJpgBtn = document.getElementById('downloadJpgBtn');
-      const contactForm = document.getElementById('contactForm');
-
-      let currentSafeFilename = 'coloring-page';
-
-      function showAlert(message) {
-        alertBox.textContent = message; // Safe textContent (prevents XSS)
-        alertBox.classList.remove('d-none');
-      }
-
-      function clearAlert() {
-        alertBox.textContent = '';
-        alertBox.classList.add('d-none');
-      }
-
-      // Magic-Byte File Header Verification (Prevents disguised non-image files)
-      async function verifyImageMagicBytes(file) {
-        const buffer = await file.slice(0, 12).arrayBuffer();
-        const bytes = new Uint8Array(buffer);
-
-        // PNG: 89 50 4E 47
-        const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47;
-        // JPEG: FF D8 FF
-        const isJpg = bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF;
-        // WEBP: "RIFF" .... "WEBP"
-        const isWebp =
-          bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
-          bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50;
-
-        return isPng || isJpg || isWebp;
-      }
-
-      // Sanitize Filename for Safe Download
-      function sanitizeFilename(name) {
-        const base = name.replace(/\.[^/.]+$/, '');
-        const clean = base.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40);
-        return clean || 'coloring-page';
-      }
-
-      // Trigger File Picker
-      browseBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (!ownershipCheck.checked) {
-          showAlert('Please tick the copyright ownership box first before selecting a picture!');
-          ownershipCheck.focus();
-          return;
-        }
-        clearAlert();
-        fileInput.click();
-      });
-
-      dropZone.addEventListener('click', () => {
-        if (!ownershipCheck.checked) {
-          showAlert('Please tick the copyright ownership box first before selecting a picture!');
-          ownershipCheck.focus();
-          return;
-        }
-        clearAlert();
-        fileInput.click();
-      });
-
-      // Drag & Drop Events
-      dropZone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropZone.classList.add('dragover');
-      });
-
-      dropZone.addEventListener('dragleave', () => {
-        dropZone.classList.remove('dragover');
-      });
-
-      dropZone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropZone.classList.remove('dragover');
-        if (!ownershipCheck.checked) {
-          showAlert('Please tick the copyright ownership box first before dropping a picture!');
-          return;
-        }
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleFile(e.dataTransfer.files[0]);
-        }
-      });
-
-      fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          handleFile(e.target.files[0]);
-        }
-      });
-
-      async function handleFile(file) {
-        clearAlert();
-
-        if (!ownershipCheck.checked) {
-          showAlert('You must confirm copyright ownership before converting an image.');
-          return;
-        }
-
-        if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-          showAlert('Unsupported file type. Please upload a JPG, PNG, or WEBP image.');
-          return;
-        }
-
-        if (file.size > MAX_FILE_SIZE_BYTES) {
-          showAlert('File is too large! Please pick an image smaller than 10 MB.');
-          return;
-        }
-
-        const isValidHeader = await verifyImageMagicBytes(file);
-        if (!isValidHeader) {
-          showAlert('Security check failed: The file header does not match a valid image.');
-          return;
-        }
-
-        currentSafeFilename = sanitizeFilename(file.name) + '-coloring-page';
-
-        const objectUrl = URL.createObjectURL(file);
-        const img = new Image();
-
-        img.onload = () => {
-          URL.revokeObjectURL(objectUrl); // Free memory immediately
-
-          let width = img.naturalWidth;
-          let height = img.naturalHeight;
-
-          if (width > MAX_DIMENSION_PX || height > MAX_DIMENSION_PX) {
-            const ratio = Math.min(MAX_DIMENSION_PX / width, MAX_DIMENSION_PX / height);
-            width = Math.round(width * ratio);
-            height = Math.round(height * ratio);
-          }
-
-          originalCanvas.width = width;
-          originalCanvas.height = height;
-          coloringCanvas.width = width;
-          coloringCanvas.height = height;
-
-          // Fill white background first (handles transparent PNGs cleanly)
-          origCtx.fillStyle = '#FFFFFF';
-          origCtx.fillRect(0, 0, width, height);
-          origCtx.drawImage(img, 0, 0, width, height);
-
-          generateColoringLineArt();
-          resultSection.classList.remove('d-none');
-          resultSection.scrollIntoView({ behavior: 'smooth' });
-        };
-
-        img.onerror = () => {
-          URL.revokeObjectURL(objectUrl);
-          showAlert('Could not decode this image. Please try another picture.');
-        };
-
-        img.src = objectUrl;
-      }
-
-      // Sobel Edge Detection + Box Smoothing for Clean Printable Line Art
-      function generateColoringLineArt() {
-        const w = originalCanvas.width;
-        const h = originalCanvas.height;
-        if (!w || !h) return;
-
-        const srcData = origCtx.getImageData(0, 0, w, h).data;
-        const gray = new Float32Array(w * h);
-
-        // 1. Convert to luminance grayscale
-        for (let i = 0, p = 0; i < srcData.length; i += 4, p++) {
-          gray[p] = 0.299 * srcData[i] + 0.587 * srcData[i + 1] + 0.114 * srcData[i + 2];
-        }
-
-        // 2. Separable Box Blur to suppress noise/textures
-        const radius = parseInt(detailSmoothInput.value, 10);
-        const blurred = boxBlurGray(gray, w, h, radius);
-
-        // 3. Sobel Gradient Magnitude + Thresholding
-        const strength = parseInt(edgeStrengthInput.value, 10);
-        // Map slider (10..90) to threshold (140..25)
-        const threshold = Math.round(155 - strength * 1.45);
-        const invert = invertToggle.checked;
-
-        const outImg = colorCtx.createImageData(w, h);
-        const out = outImg.data;
-
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            const idx = y * w + x;
-            const outIdx = idx * 4;
-
-            if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
-              const borderVal = invert ? 0 : 255;
-              out[outIdx] = borderVal;
-              out[outIdx + 1] = borderVal;
-              out[outIdx + 2] = borderVal;
-              out[outIdx + 3] = 255;
-              continue;
-            }
-
-            const tl = blurred[(y - 1) * w + (x - 1)];
-            const tc = blurred[(y - 1) * w + x];
-            const tr = blurred[(y - 1) * w + (x + 1)];
-            const ml = blurred[y * w + (x - 1)];
-            const mr = blurred[y * w + (x + 1)];
-            const bl = blurred[(y + 1) * w + (x - 1)];
-            const bc = blurred[(y + 1) * w + x];
-            const br = blurred[(y + 1) * w + (x + 1)];
-
-            const gx = -tl - 2 * ml - bl + tr + 2 * mr + br;
-            const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
-            const mag = Math.sqrt(gx * gx + gy * gy);
-
-            // Soft anti-aliased ink intensity for smooth color-pencil printing
-            let ink;
-            if (mag > threshold) {
-              ink = 0; // Crisp black outline
-            } else if (mag > threshold * 0.65) {
-              const t = (mag - threshold * 0.65) / (threshold * 0.35);
-              ink = Math.round(255 * (1 - t));
-            } else {
-              ink = 255; // Pure white paper background
-            }
-
-            if (invert) ink = 255 - ink;
-
-            out[outIdx] = ink;
-            out[outIdx + 1] = ink;
-            out[outIdx + 2] = ink;
-            out[outIdx + 3] = 255;
-          }
-        }
-
-        colorCtx.putImageData(outImg, 0, 0);
-      }
-
-      function boxBlurGray(src, w, h, r) {
-        const temp = new Float32Array(w * h);
-        const dst = new Float32Array(w * h);
-
-        // Horizontal pass
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            let sum = 0;
-            let count = 0;
-            for (let k = -r; k <= r; k++) {
-              const nx = x + k;
-              if (nx >= 0 && nx < w) {
-                sum += src[y * w + nx];
-                count++;
-              }
-            }
-            temp[y * w + x] = sum / count;
-          }
-        }
-
-        // Vertical pass
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            let sum = 0;
-            let count = 0;
-            for (let k = -r; k <= r; k++) {
-              const ny = y + k;
-              if (ny >= 0 && ny < h) {
-                sum += temp[ny * w + x];
-                count++;
-              }
-            }
-            dst[y * w + x] = sum / count;
-          }
-        }
-
-        return dst;
-      }
-
-      // Live Slider Updates
-      edgeStrengthInput.addEventListener('input', () => {
-        edgeStrengthVal.textContent = edgeStrengthInput.value;
-        generateColoringLineArt();
-      });
-
-      detailSmoothInput.addEventListener('input', () => {
-        detailSmoothVal.textContent = detailSmoothInput.value;
-        generateColoringLineArt();
-      });
-
-      invertToggle.addEventListener('change', generateColoringLineArt);
-
-      // Export: PNG
-      downloadPngBtn.addEventListener('click', () => {
-        const link = document.createElement('a');
-        link.download = `${currentSafeFilename}.png`;
-        link.href = coloringCanvas.toDataURL('image/png');
-        link.click();
-      });
-
-      // Export: JPG (with guaranteed solid white background)
-      downloadJpgBtn.addEventListener('click', () => {
-        const exportCanvas = document.createElement('canvas');
-        exportCanvas.width = coloringCanvas.width;
-        exportCanvas.height = coloringCanvas.height;
-        const ctx = exportCanvas.getContext('2d');
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
-        ctx.drawImage(coloringCanvas, 0, 0);
-
-        const link = document.createElement('a');
-        link.download = `${currentSafeFilename}.jpg`;
-        link.href = exportCanvas.toDataURL('image/jpeg', 0.95);
-        link.click();
-      });
-
-      // Export: Printable A4 PDF
-      downloadPdfBtn.addEventListener('click', () => {
-        if (!window.jspdf || !window.jspdf.jsPDF) {
-          showAlert('PDF library failed to load. Please check your internet connection and refresh.');
-          return;
-        }
-
-        const { jsPDF } = window.jspdf;
-        const w = coloringCanvas.width;
-        const h = coloringCanvas.height;
-        const orientation = w > h ? 'landscape' : 'portrait';
-
-        const pdf = new jsPDF({
-          orientation,
-          unit: 'mm',
-          format: 'a4'
-        });
-
-        const pageW = pdf.internal.pageSize.getWidth();
-        const pageH = pdf.internal.pageSize.getHeight();
-        const margin = 12; // 12mm printer-safe margin
-        const usableW = pageW - margin * 2;
-        const usableH = pageH - margin * 2;
-
-        const ratio = Math.min(usableW / w, usableH / h);
-        const renderW = w * ratio;
-        const renderH = h * ratio;
-        const offsetX = (pageW - renderW) / 2;
-        const offsetY = (pageH - renderH) / 2;
-
-        const imgData = coloringCanvas.toDataURL('image/jpeg', 0.95);
-        pdf.addImage(imgData, 'JPEG', offsetX, offsetY, renderW, renderH);
-        pdf.save(`${currentSafeFilename}.pdf`);
-      });
-
-      // Reset State
-      resetBtn.addEventListener('click', () => {
-        fileInput.value = '';
-        origCtx.clearRect(0, 0, originalCanvas.width, originalCanvas.height);
-        colorCtx.clearRect(0, 0, coloringCanvas.width, coloringCanvas.height);
-        resultSection.classList.add('d-none');
-        clearAlert();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      // Contact Form Handler (Safe mailto encoding to social.inside.developer@gmail.com)
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('senderName').value.trim();
-        const topic = document.getElementById('senderSubject').value;
-        const msg = document.getElementById('senderMessage').value.trim();
-
-        const subject = encodeURIComponent(`[ColorPop Studio] ${topic} from ${name}`);
-        const body = encodeURIComponent(`Name: ${name}\nTopic: ${topic}\n\nMessage:\n${msg}`);
-        window.location.href = `mailto:social.inside.developer@gmail.com?subject=${subject}&body=${body}`;
-      });
-    })();
-  </script>
-</body>
-</html>
