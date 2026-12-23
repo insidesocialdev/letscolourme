@@ -413,6 +413,19 @@
             </div>
           </div>
 
+          <!-- Our coloring books on Etsy -->
+          <div class="mt-4 p-3 rounded-4 border border-2 border-dark" style="background-color: #F0FAFF;">
+            <h3 class="h5 fw-bold text-center mb-1">Want more pages to color?</h3>
+            <p class="text-center mb-3">Printable coloring books for ages 2 to 6, from YourRandomBuys, our own Etsy shop.</p>
+            <div class="row g-3">
+              <div class="col-6 col-lg-3"><a class="d-block text-dark" href="https://yourrandombuys.etsy.com/listing/4646150660" target="_blank" rel="noopener"><img class="img-fluid rounded-4 border border-2 border-dark" src="https://i.etsystatic.com/44584710/r/il/74861b/9130996749/il_794xN.9130996749_o8j8.jpg" alt="Cute Animals coloring book cover" width="794" height="596" loading="lazy" /><strong class="d-block mt-2">Cute Animals</strong></a><span class="small text-muted">20 pages, ages 2 to 6</span></div>
+              <div class="col-6 col-lg-3"><a class="d-block text-dark" href="https://yourrandombuys.etsy.com/listing/4646159197" target="_blank" rel="noopener"><img class="img-fluid rounded-4 border border-2 border-dark" src="https://i.etsystatic.com/44584710/r/il/3dc351/9083175558/il_794xN.9083175558_swwt.jpg" alt="Under the Sea coloring book cover" width="794" height="596" loading="lazy" /><strong class="d-block mt-2">Under the Sea</strong></a><span class="small text-muted">20 pages, ages 2 to 6</span></div>
+              <div class="col-6 col-lg-3"><a class="d-block text-dark" href="https://yourrandombuys.etsy.com/listing/4646159211" target="_blank" rel="noopener"><img class="img-fluid rounded-4 border border-2 border-dark" src="https://i.etsystatic.com/44584710/r/il/6b9f34/9130999469/il_794xN.9130999469_ngby.jpg" alt="Friendly Dinosaurs coloring book cover" width="794" height="596" loading="lazy" /><strong class="d-block mt-2">Friendly Dinosaurs</strong></a><span class="small text-muted">20 pages, ages 2 to 6</span></div>
+              <div class="col-6 col-lg-3"><a class="d-block text-dark" href="https://yourrandombuys.etsy.com/listing/4646150672" target="_blank" rel="noopener"><img class="img-fluid rounded-4 border border-2 border-dark" src="https://i.etsystatic.com/44584710/r/il/885477/9083175634/il_794xN.9083175634_9rgy.jpg" alt="Things That Go coloring book cover" width="794" height="596" loading="lazy" /><strong class="d-block mt-2">Things That Go</strong></a><span class="small text-muted">20 pages, ages 2 to 6</span></div>
+            </div>
+            <p class="text-center mt-3 mb-1"><a class="btn btn-coffee btn-toy" href="https://yourrandombuys.etsy.com" target="_blank" rel="noopener">See all books on Etsy</a></p>
+          </div>
+
           <div class="text-center mt-4 p-3 rounded-4" style="background-color: #FFF9DB; border: 2px dashed #F59F00;">
             <p class="mb-2 fw-bold small text-dark">Had fun coloring? Help keep this tool free for kids &amp; families! 🎨</p>
             <a href="https://www.paypal.com/paypalme/honeydevs" target="_blank" rel="noopener noreferrer" class="btn btn-coffee btn-toy">☕ Buy Me a Coffee (@honeydevs via PayPal)</a>
@@ -506,7 +519,7 @@
     <a class="btn btn-coffee btn-toy" href="/blog/#free-pack">Get 6 free coloring pages</a>
   </section>
 
-  <section class="container my-5" aria-labelledby="shop-heading">
+  <section id="shopMore" class="container my-5" aria-labelledby="shop-heading">
     <h2 id="shop-heading" class="h4 fw-bold mb-2">Want a Whole Book of Pages?</h2>
     <p>These printable coloring books come from YourRandomBuys, our own Etsy shop. Buy once, download straight away and print at home. Made for ages 2 to 6.</p>
     <div class="row g-3">
@@ -886,6 +899,7 @@ onmessage = async e => { const { id, rgba, w, h, level, drawing } = e.data; try 
 
           resultSection.classList.remove('d-none');
           startPicture();
+          el('shopMore').classList.add('d-none'); // the books now show under the finished page
           resultSection.scrollIntoView({ behavior: 'smooth' });
         };
 
@@ -1101,6 +1115,7 @@ onmessage = async e => { const { id, rgba, w, h, level, drawing } = e.data; try 
         setTool(null);
         setBusy(false);
         resultSection.classList.add('d-none');
+        el('shopMore').classList.remove('d-none');
         clearAlert();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
