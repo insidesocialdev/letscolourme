@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crayon Club: Free Color by Number Game for Kids | Let's Colour Me</title>
+<link rel="canonical" href="https://letscolourme.com/play/">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Tap or sweep over tiny numbered squares and the picture colours itself in. 26 pictures, no adverts, works offline on iPad.">
+<meta name="theme-color" content="#bfe3f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Crayon Club">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Crayon Club: free color by number game for kids">
+<meta property="og:description" content="Tap or sweep over tiny numbered squares and watch the picture appear. No adverts, works offline.">
+<meta property="og:image" content="https://letscolourme.com/play/share.jpg">
+<meta property="og:url" content="https://letscolourme.com/play/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="baloo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style-b49f6aeb.css">
+</head>
+<body>
+<main id="home" class="screen">
+  <header class="top">
+    <h1><span>Crayon Club</span></h1>
+    <div class="score" id="score" aria-live="polite"></div>
+    <button id="getApp" hidden><svg viewBox="0 0 48 48"><path d="M24 7v22m-9-8 9 9 9-9M9 33v7h30v-7" fill="none" stroke="currentColor" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Install</span></button>
+    <button class="round" id="gate" aria-label="Grown-ups. Press and hold"><svg viewBox="0 0 48 48"><circle class="ring" cx="24" cy="24" r="21"/><path d="M24 14a5 5 0 1 0 0 .01M14 37c0-8 4-12 10-12s10 4 10 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><i>Hold</i></button>
+  </header>
+  <nav id="worlds" aria-label="Kinds of picture"></nav>
+  <div id="wall"></div>
+</main>
+
+<main id="paint" class="screen" hidden>
+  <button class="round" id="back" aria-label="Back to all pictures"><svg viewBox="0 0 48 48"><path d="M29 11 16 24l13 13" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="round" id="hint" aria-label="Zoom in or out"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="11" fill="#fff" stroke="currentColor" stroke-width="5"/><path d="M16 21h10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="plus" d="M21 16v10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="m30 30 9 9" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></button>
+  <div id="easel"><i class="tape a"></i><i class="tape b"></i><canvas id="c" role="img"></canvas><div id="prog"><i></i></div><div id="hand" hidden><svg viewBox="0 0 64 72"><path d="M22 40V13a6 6 0 0 1 12 0v19l16 4c5 1.500 7 5 6 10l-3 14c-1 5-4 8-9 8H32c-4 0-7-2-9-5L10 46c-2-4 3-8 7-5Z" fill="#fff" stroke="#2b2a33" stroke-width="4" stroke-linejoin="round"/></svg></div></div>
+  <div id="box" role="group" aria-label="Colours"></div>
+  <div id="fxbar" hidden></div>
+</main>
+
+<div id="done" hidden>
+  <button id="share" class="big ghost" aria-label="Save the picture"><svg viewBox="0 0 48 48"><path d="M24 7v22m-9-8 9 9 9-9M9 33v7h30v-7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="redo" class="big ghost" aria-label="Colour it again"><svg viewBox="0 0 48 48"><path d="M38 24a14 14 0 1 1-5-11M34 5v9h-9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="next" class="big">Next picture<svg viewBox="0 0 48 48"><path d="m19 11 13 13-13 13" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<canvas id="fly" aria-hidden="true"></canvas>
+<div id="gift" hidden><div class="card"><canvas width="440" height="260"></canvas><h2></h2><p></p><button class="big">Yay!</button></div></div>
+
+<div id="how" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="hh">
+  <button class="round x" id="hclose" aria-label="Close"><svg viewBox="0 0 48 48"><path d="m14 14 20 20M34 14 14 34" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></button>
+  <img src="icon-192.png" width="84" height="84" alt=""><h2 id="hh">Install Crayon Club</h2><ol id="steps"></ol><p class="note">Free, and it works without internet once installed.</p>
+</div></div>
+
+<div id="parents" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="ph">
+    <button class="round x" id="pclose" aria-label="Close"><svg viewBox="0 0 48 48"><path d="m14 14 20 20M34 14 14 34" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></button>
+    <h2 id="ph">Grown-ups</h2>
+    <h3>How small are the squares?</h3>
+    <div class="seg" id="lvl"></div>
+    <p class="note">Used for the next picture you start. Pictures already started keep their squares.</p>
+    <h3>What is written on the squares</h3>
+    <div class="seg" id="mode"></div>
+    <h3>Sound</h3>
+    <label><input type="checkbox" id="oVoice"><b>Say the colours</b></label>
+    <label><input type="checkbox" id="oMusic"><b>Music</b></label>
+    <p class="note">No sound on an iPhone or iPad? Check that silent mode is off and turn the volume up.</p>
+    <h3>Put it on your phone or tablet</h3>
+    <p id="inst">Install it like an app. It is free and works without internet.</p>
+    <button id="instBtn" class="big small">Install the app</button>
+    <h3>Finished pictures</h3>
+    <div id="gal"></div>
+    <h3>Start over</h3>
+    <button id="reset" class="big small ghost">Clear all colouring</button>
+    <p class="note"><a href="/">Turn a photo into a coloring page at letscolourme.com</a></p>
+    <p class="note">Made by TheAlifBaTa (TABT). No adverts, accounts or tracking. Colouring is kept on this device only.</p>
+  </div>
+</div>
+<script src="pics-b1950458.js"></script>
+<script src="app-103ceb93.js"></script>
+</body>
+</html>
