@@ -357,7 +357,7 @@
             <div class="col-md-5"><a href="/play/"><img src="/play/share.jpg" width="1200" height="630" loading="lazy" class="img-fluid rounded-4 border border-2 border-dark" alt="Crayon Club color by number pictures: a cat, a lion, an elephant and an owl" /></a></div>
             <div class="col-md-7">
               <h2 class="h4 fw-bold mb-2">Play Crayon Club, our color by number game</h2>
-              <p class="mb-3">Kids tap or sweep a finger over tiny numbered squares and the picture colors itself in. 26 pictures, free, no ads. Install it on a phone or tablet and it works offline.</p>
+              <p class="mb-3">Kids tap or sweep a finger over tiny numbered squares and the picture colors itself in. 50 pictures, or use your own photo. Free, no ads. Install it on a phone or tablet and it works offline.</p>
               <a class="btn btn-primary btn-toy" href="/play/">Play or install</a>
             </div>
           </div>
@@ -430,6 +430,13 @@
               <button type="button" id="downloadPngBtn" class="btn btn-png btn-toy"><i class="bi bi-file-earmark-image me-1"></i> PNG</button>
               <button type="button" id="downloadJpgBtn" class="btn btn-jpg btn-toy"><i class="bi bi-image-fill me-1"></i> JPG</button>
             </div>
+          </div>
+
+          <!-- Play it in the color by number game -->
+          <div class="text-center my-4 p-3 p-md-4 rounded-4 border border-2 border-dark" style="background:#e3f3fb">
+            <h3 class="h5 fw-bold mb-2">Color it on your phone or tablet</h3>
+            <p class="mb-3">Turn this picture into tiny numbered squares in Crayon Club. Tap or sweep to color it in. It stays on your device.</p>
+            <button type="button" id="playBtn" class="btn btn-primary btn-toy"><i class="bi bi-grid-3x3-gap-fill me-1"></i> Color it by number</button>
           </div>
 
           <!-- Our coloring books on Etsy -->
@@ -940,7 +947,7 @@ onmessage = async e => { const { id, rgba, w, h, level, drawing } = e.data; try 
 
       const el = (id) => document.getElementById(id);
       const detail = el('detail'), thick = el('thick'), busy = el('busy');
-      const saveBtns = ['printBtn', 'downloadPdfBtn', 'downloadPngBtn', 'downloadJpgBtn'].map(el);
+      const saveBtns = ['printBtn', 'downloadPdfBtn', 'downloadPngBtn', 'downloadJpgBtn', 'playBtn'].map(el);
       let base = null;      // { strokes } for photos, { mask } for drawings
       let edits = [];       // rubber and pen marks, in order
       let tool = null, live = null, job = 0, worker = null, timer = 0;
@@ -1114,6 +1121,36 @@ onmessage = async e => { const { id, rgba, w, h, level, drawing } = e.data; try 
         const k = Math.min((pw - m * 2) / c.width, (ph - m * 2) / c.height), w = c.width * k, h = c.height * k;
         pdf.addImage(c.toDataURL('image/jpeg', 0.93), 'JPEG', (pw - w) / 2, (ph - h) / 2, w, h);
         pdf.save(`${currentSafeFilename}.pdf`);
+      });
+
+      // Hands the picture to the color by number game through this device's own storage; nothing is uploaded
+      el('playBtn').addEventListener('click', async () => {
+        const btn = el('playBtn');
+        btn.disabled = true;
+        try {
+          const page = document.createElement('canvas'), pg = page.getContext('2d');
+          paint(page, 1400);
+          pg.strokeStyle = '#fff'; pg.lineWidth = 2.4 * THICK_MM[thick.value - 1] * 1400 / PAGE_MM;
+          pg.strokeRect(0, 0, page.width, page.height); // no page frame in the game
+          const blob = (c, type) => new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('blob'))), type, 0.92));
+          const [photo, lines] = await Promise.all([blob(originalCanvas, 'image/jpeg'), blob(page, 'image/png')]);
+          await new Promise((ok, no) => {
+            const r = indexedDB.open('crayon-club', 1); // same store as play/pixel.js
+            r.onupgradeneeded = () => { r.result.createObjectStore('pics', { keyPath: 'id' }); r.result.createObjectStore('inbox'); };
+            r.onerror = () => no(r.error);
+            r.onsuccess = () => {
+              const t = r.result.transaction('inbox', 'readwrite');
+              t.objectStore('inbox').put({ photo, lines, drawing: el('kindDrawing').checked }, 1);
+              t.oncomplete = () => { r.result.close(); ok(); };
+              t.onerror = t.onabort = () => no(t.error);
+            };
+          });
+          location.href = '/play/#photo';
+        } catch (err) {
+          showAlert('This browser would not pass the picture to the game. Open the game, tap My photos, then Add a photo.');
+          alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        btn.disabled = false;
       });
 
       el('printBtn').addEventListener('click', () => {
